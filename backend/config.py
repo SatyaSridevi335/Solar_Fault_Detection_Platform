@@ -55,11 +55,16 @@ NUM_CLASSES = len(CLASS_NAMES)
 # ============================================================================
 # TRAINING HYPERPARAMETERS
 # ============================================================================
-LEARNING_RATE = 1e-4
-EPOCHS = 15
-STEP_SIZE = 5
-GAMMA = 0.5
-EARLY_STOPPING_PATIENCE = 5
+# Hyperparameters
+LEARNING_RATE = 1e-4       # Initial learning rate
+EPOCHS = 15                # Maximum training epochs
+BATCH_SIZE = 32            # Batch size
+SPLIT_RATIO = 0.8          # Train/val split (80/20)
+EARLY_STOPPING_PATIENCE = 5  # Stop if no improvement for N epochs
+
+# Learning rate schedule
+STEP_SIZE = 5              # Reduce LR every N epochs
+GAMMA = 0.5                # LR reduction factor
 
 # Layers to freeze in ResNet18 (early feature extractors)
 FREEZE_LAYERS = ["conv1", "bn1", "layer1", "layer2"]
